@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Smart Two-Wheeler Parking</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            <span>🅿️</span>
+            <div>
+                <h2>ParkEasy</h2>
+                <p>Smart Two-Wheeler Parking</p>
+            </div>
+        </div>
+
+        <nav>
+            <a href="#" onclick="showPage('home')">Home</a>
+            <a href="#" onclick="showPage('parking')">Find Parking</a>
+            <a href="#" onclick="showPage('bookings')">My Bookings</a>
+        </nav>
+
+        <button class="profile-btn">👤 Rider</button>
+
+    </header>
+
+
+    <!-- ================= HOME PAGE ================= -->
+
+    <main id="home" class="page active">
+
+        <section class="hero">
+
+            <div class="hero-text">
+
+                <span class="badge">🚀 Smart Parking Solution</span>
+
+                <h1>
+                    Find Parking.<br>
+                    <span>Ride Without Worry.</span>
+                </h1>
+
+                <p>
+                    Find nearby two-wheeler parking spaces,
+                    check availability, view charges and reserve
+                    your parking spot before you arrive.
+                </p>
+
+                <div class="search-box">
+
+                    <span>📍</span>
+
+                    <input
+                        type="text"
+                        id="searchInput"
+                        placeholder="Search parking location..."
+                    >
+
+                    <button onclick="searchParking()">
+                        Search
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <!-- MAP -->
+
+            <div class="map-card">
+
+                <div class="map-header">
+                    <span>📍 Coimbatore</span>
+                    <span class="live">● Live</span>
+                </div>
+
+                <div class="map">
+
+                    <div class="road road1"></div>
+                    <div class="road road2"></div>
+                    <div class="road road3"></div>
+
+                    <div class="map-pin pin1">🅿️</div>
+                    <div class="map-pin pin2">🅿️</div>
+                    <div class="map-pin pin3">🅿️</div>
+
+                    <div class="you">
+                        📍
+                        <small>You</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- QUICK FEATURES -->
+
+        <section class="features">
+
+            <div class="feature">
+                <div class="feature-icon green">🟢</div>
+                <div>
+                    <h3>Live Availability</h3>
+                    <p>Check available slots</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon yellow">💰</div>
+                <div>
+                    <h3>Clear Pricing</h3>
+                    <p>Know the parking fee</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon blue">🔐</div>
+                <div>
+                    <h3>Safe Parking</h3>
+                    <p>CCTV & attendants</p>
+                </div>
+            </div>
+
+            <div class="feature">
+                <div class="feature-icon purple">🎫</div>
+                <div>
+                    <h3>Easy Reservation</h3>
+                    <p>Reserve your slot</p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- NEARBY PARKING -->
+
+        <section class="parking-section">
+
+            <div class="section-title">
+
+                <div>
+                    <span class="small-title">NEARBY PARKING</span>
+                    <h2>Available Parking Spaces</h2>
+                </div>
+
+                <button
+                    class="outline-btn"
+                    onclick="showPage('parking')">
+                    View All →
+                </button>
+
+            </div>
+
+
+            <div class="parking-grid">
+
+                <!-- CARD 1 -->
+
+                <div class="parking-card">
+
+                    <div class="parking-image image-one">
+                        🏪
+                    </div>
+
+                    <div class="parking-content">
+
+                        <div class="card-top">
+
+                            <h3>Town Hall Parking</h3>
+
+                            <span class="available">
+                                ● Available
+                            </span>
+
+                        </div>
+
+                        <p class="location">
+                            📍 Town Hall, Coimbatore
+                        </p>
+
+                        <div class="parking-info">
+
+                            <span>🟢 <b>12</b> slots</span>
+                            <span>💰 ₹10/hr</span>
+                            <span>🔐 CCTV</span>
+
+                        </div>
+
+                        <button
+                            class="view-btn"
+                            onclick="openDetails('Town Hall Parking',12,10)">
+                            View Parking
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CARD 2 -->
+
+                <div class="parking-card">
+
+                    <div class="parking-image image-two">
+                        🏬
+                    </div>
+
+                    <div class="parking-content">
+
+                        <div class="card-top">
+
+                            <h3>Gandhipuram Parking</h3>
+
+                            <span class="available">
+                                ● Available
+                            </span>
+
+                        </div>
+
+                        <p class="location">
+                            📍 Gandhipuram, Coimbatore
+                        </p>
+
+                        <div class="parking-info">
+
+                            <span>🟢 <b>8</b> slots</span>
+                            <span>💰 ₹15/hr</span>
+                            <span>🔐 CCTV</span>
+
+                        </div>
+
+                        <button
+                            class="view-btn"
+                            onclick="openDetails('Gandhipuram Parking',8,15)">
+                            View Parking
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CARD 3 -->
+
+                <div class="parking-card">
+
+                    <div class="parking-image image-three">
+                        🏢
+                    </div>
+
+                    <div class="parking-content">
+
+                        <div class="card-top">
+
+                            <h3>RS Puram Parking</h3>
+
+                            <span class="almost">
+                                ● Almost Full
+                            </span>
+
+                        </div>
+
+                        <p class="location">
+                            📍 RS Puram, Coimbatore
+                        </p>
+
+                        <div class="parking-info">
+
+                            <span>🟡 <b>3</b> slots</span>
+                            <span>💰 ₹10/hr</span>
+                            <span>🔐 CCTV</span>
+
+                        </div>
+
+                        <button
+                            class="view-btn"
+                            onclick="openDetails('RS Puram Parking',3,10)">
+                            View Parking
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= PARKING PAGE ================= -->
+
+    <main id="parking" class="page">
+
+        <section class="inner-page">
+
+            <div class="page-heading">
+
+                <span class="small-title">FIND PARKING</span>
+
+                <h1>Nearby Parking Locations</h1>
+
+                <p>
+                    Find available and authorized parking spaces
+                    near your destination.
+                </p>
+
+            </div>
+
+
+            <div class="parking-list">
+
+                <div class="list-card">
+
+                    <div class="list-icon">🅿️</div>
+
+                    <div class="list-details">
+
+                        <h3>Town Hall Parking</h3>
+
+                        <p>📍 350m away • Town Hall</p>
+
+                        <div class="tags">
+                            <span class="green-tag">12 Available</span>
+                            <span>₹10/hour</span>
+                            <span>🔐 CCTV</span>
+                        </div>
+
+                    </div>
+
+                    <button
+                        onclick="openDetails('Town Hall Parking',12,10)">
+                        View
+                    </button>
+
+                </div>
+
+
+                <div class="list-card">
+
+                    <div class="list-icon">🅿️</div>
+
+                    <div class="list-details">
+
+                        <h3>Gandhipuram Parking</h3>
+
+                        <p>📍 500m away • Gandhipuram</p>
+
+                        <div class="tags">
+                            <span class="green-tag">8 Available</span>
+                            <span>₹15/hour</span>
+                            <span>🔐 CCTV</span>
+                        </div>
+
+                    </div>
+
+                    <button
+                        onclick="openDetails('Gandhipuram Parking',8,15)">
+                        View
+                    </button>
+
+                </div>
+
+
+                <div class="list-card">
+
+                    <div class="list-icon">🅿️</div>
+
+                    <div class="list-details">
+
+                        <h3>RS Puram Parking</h3>
+
+                        <p>📍 700m away • RS Puram</p>
+
+                        <div class="tags">
+                            <span class="yellow-tag">3 Available</span>
+                            <span>₹10/hour</span>
+                            <span>🔐 CCTV</span>
+                        </div>
+
+                    </div>
+
+                    <button
+                        onclick="openDetails('RS Puram Parking',3,10)">
+                        View
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= DETAILS PAGE ================= -->
+
+    <main id="details" class="page">
+
+        <section class="details-page">
+
+            <button class="back-btn" onclick="showPage('parking')">
+                ← Back
+            </button>
+
+            <div class="details-container">
+
+                <div class="details-image">
+                    🅿️
+                </div>
+
+                <div class="details-content">
+
+                    <span class="available">● PARKING AVAILABLE</span>
+
+                    <h1 id="detailName">
+                        Town Hall Parking
+                    </h1>
+
+                    <p class="location">
+                        📍 Coimbatore Commercial Area
+                    </p>
+
+                    <div class="availability-box">
+
+                        <div>
+                            <span>Available Slots</span>
+                            <strong id="detailSlots">12</strong>
+                        </div>
+
+                        <div>
+                            <span>Parking Fee</span>
+                            <strong>₹<span id="detailPrice">10</span>/hr</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="safety">
+
+                        <h3>🔐 Safety & Facilities</h3>
+
+                        <div class="safety-items">
+
+                            <span>✓ CCTV Available</span>
+                            <span>✓ Parking Attendant</span>
+                            <span>✓ Authorized Parking</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="action-buttons">
+
+                        <button
+                            class="reserve-btn"
+                            onclick="openBooking()">
+                            🎫 Reserve Slot
+                        </button>
+
+                        <button
+                            class="navigate-btn"
+                            onclick="navigateUser()">
+                            🧭 Navigate
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= BOOKING PAGE ================= -->
+
+    <main id="booking" class="page">
+
+        <section class="booking-page">
+
+            <button class="back-btn" onclick="showPage('details')">
+                ← Back
+            </button>
+
+            <div class="booking-card">
+
+                <span class="small-title">RESERVE PARKING</span>
+
+                <h1>Reserve Your Parking Slot</h1>
+
+                <p>
+                    Enter your vehicle details to reserve your slot.
+                </p>
+
+
+                <label>Parking Location</label>
+
+                <input
+                    type="text"
+                    id="bookingLocation"
+                    value="Town Hall Parking"
+                    readonly>
+
+
+                <label>Vehicle Number</label>
+
+                <input
+                    type="text"
+                    id="vehicleNumber"
+                    placeholder="Example: TN 38 AB 1234">
+
+
+                <label>Parking Duration</label>
+
+                <select id="duration">
+
+                    <option value="1">1 Hour</option>
+                    <option value="2">2 Hours</option>
+                    <option value="3">3 Hours</option>
+
+                </select>
+
+
+                <div class="price-summary">
+
+                    <span>Total Amount</span>
+
+                    <strong id="totalPrice">
+                        ₹10
+                    </strong>
+
+                </div>
+
+
+                <button
+                    class="confirm-btn"
+                    onclick="confirmBooking()">
+                    Confirm Reservation
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= CONFIRMATION ================= -->
+
+    <main id="confirmation" class="page">
+
+        <section class="confirmation-page">
+
+            <div class="success-icon">
+                ✓
+            </div>
+
+            <h1>Parking Confirmed!</h1>
+
+            <p>
+                Your two-wheeler parking slot has been reserved successfully.
+            </p>
+
+
+            <div class="ticket">
+
+                <div class="ticket-row">
+                    <span>Parking Location</span>
+                    <strong id="confirmLocation">
+                        Town Hall Parking
+                    </strong>
+                </div>
+
+                <div class="ticket-row">
+                    <span>Vehicle Number</span>
+                    <strong id="confirmVehicle">
+                        TN 38 AB 1234
+                    </strong>
+                </div>
+
+                <div class="ticket-row">
+                    <span>Parking Slot</span>
+                    <strong>B-12</strong>
+                </div>
+
+                <div class="ticket-row">
+                    <span>Duration</span>
+                    <strong id="confirmDuration">
+                        1 Hour
+                    </strong>
+                </div>
+
+                <div class="ticket-row">
+                    <span>Amount</span>
+                    <strong id="confirmAmount">
+                        ₹10
+                    </strong>
+                </div>
+
+            </div>
+
+
+            <button
+                class="navigate-btn large"
+                onclick="navigateUser()">
+                🧭 Navigate to Parking
+            </button>
+
+            <button
+                class="home-btn"
+                onclick="showPage('home')">
+                Back to Home
+            </button>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div>
+            <strong>🅿️ ParkEasy</strong>
+            <p>Smart parking for two-wheeler riders.</p>
+        </div>
+
+        <div>
+            <p>© 2026 Smart Two-Wheeler Parking System</p>
+        </div>
+
+    </footer>
+
+
+    <script src="script.js"></script>
+
+</body>
+</html>
